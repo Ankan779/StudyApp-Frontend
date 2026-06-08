@@ -3,7 +3,8 @@ import { useNavigate, useLocation, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import Logo from './Logo'
 
-const API = 'http://localhost:5000/api/auth'
+const BACKEND_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
+const API = `${BACKEND_URL}/api/auth`
 
 export default function Login() {
   const navigate  = useNavigate()
@@ -11,7 +12,11 @@ export default function Login() {
   const { login } = useAuth()
   const from      = location.state?.from?.pathname || '/dashboard'
 
-  const [form, setForm]       = useState({ email: '', password: '' })
+  // Detect coming from registration
+  const justRegistered = location.state?.registered === true
+  const prefillEmail   = location.state?.email || ''
+
+  const [form, setForm]       = useState({ email: prefillEmail, password: '' })
   const [showPw, setShowPw]   = useState(false)
   const [errors, setErrors]   = useState({})
   const [apiError, setApiError] = useState('')
@@ -84,6 +89,16 @@ export default function Login() {
               Please enter your details to continue your deep work session.
             </p>
           </div>
+
+          {/* Registration success banner */}
+          {justRegistered && (
+            <div className="mb-4 px-4 py-3 bg-green-50 border border-green-200 rounded-lg text-sm text-green-700 flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Account created successfully! Sign in to continue.
+            </div>
+          )}
 
           {/* API-level error */}
           {apiError && (

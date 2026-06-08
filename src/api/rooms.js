@@ -1,4 +1,5 @@
-const BASE = 'http://localhost:5000/api/rooms'
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
+const BASE = `${BASE_URL}/api/rooms`
 
 function authHeaders(token) {
   return { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }
@@ -112,6 +113,48 @@ export async function apiTogglePin(token, roomId, fileId) {
 
 export async function apiDeleteFile(token, roomId, fileId) {
   const res  = await fetch(`${BASE}/${roomId}/files/${fileId}`, {
+    method:  'DELETE',
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  const data = await res.json()
+  if (!res.ok) throw data
+  return data
+}
+
+/* ── Quiz API ── */
+export async function apiGetQuizzes(token, roomId) {
+  const res  = await fetch(`${BASE}/${roomId}/quizzes`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  const data = await res.json()
+  if (!res.ok) throw data
+  return data.quizzes
+}
+
+export async function apiCreateQuiz(token, roomId, payload) {
+  const res  = await fetch(`${BASE}/${roomId}/quizzes`, {
+    method:  'POST',
+    headers: authHeaders(token),
+    body:    JSON.stringify(payload),
+  })
+  const data = await res.json()
+  if (!res.ok) throw data
+  return data.quiz
+}
+
+export async function apiSubmitQuiz(token, roomId, quizId, answers) {
+  const res  = await fetch(`${BASE}/${roomId}/quizzes/${quizId}/submit`, {
+    method:  'POST',
+    headers: authHeaders(token),
+    body:    JSON.stringify({ answers }),
+  })
+  const data = await res.json()
+  if (!res.ok) throw data
+  return data
+}
+
+export async function apiDeleteQuiz(token, roomId, quizId) {
+  const res  = await fetch(`${BASE}/${roomId}/quizzes/${quizId}`, {
     method:  'DELETE',
     headers: { Authorization: `Bearer ${token}` },
   })

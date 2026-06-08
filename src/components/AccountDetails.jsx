@@ -4,7 +4,8 @@ import { useAuth } from '../context/AuthContext'
 import DashboardNav from './DashboardNav'
 import Logo from './Logo'
 
-const API = 'http://localhost:5000/api/auth'
+const BACKEND_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
+const API = `${BACKEND_URL}/api/auth`
 
 function getInitials(name = '') {
   return name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?'

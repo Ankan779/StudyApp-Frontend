@@ -8,6 +8,7 @@ import RoomPage       from './pages/RoomPage'
 import ResourceHubPage from './pages/ResourceHubPage'
 import RoomChatPage   from './pages/RoomChatPage'
 import AccountPage    from './pages/AccountPage'
+import QuizzesPage    from './pages/QuizzesPage'
 import PrivateRoute   from './components/PrivateRoute'
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
       <Route path="/room"              element={<PrivateRoute><RoomPage /></PrivateRoute>} />
       <Route path="/room/chat"         element={<PrivateRoute><RoomChatPage /></PrivateRoute>} />
       <Route path="/room/resource-hub" element={<PrivateRoute><ResourceHubPage /></PrivateRoute>} />
+      <Route path="/room/quizzes"      element={<PrivateRoute><QuizzesPage /></PrivateRoute>} />
 
       {/* Catch-all */}
       <Route path="*" element={<Navigate to="/" replace />} />

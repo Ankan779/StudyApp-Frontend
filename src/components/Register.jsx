@@ -3,11 +3,11 @@ import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import Logo from './Logo'
 
-const API = 'http://localhost:5000/api/auth'
+const BACKEND_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
+const API = `${BACKEND_URL}/api/auth`
 
 export default function Register() {
   const navigate  = useNavigate()
-  const { login } = useAuth()
 
   const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' })
   const [showPw, setShowPw]         = useState(false)
@@ -79,8 +79,8 @@ export default function Register() {
         return
       }
 
-      login(data.token, data.user)
-      navigate('/dashboard')
+      // Registration successful — send to login with a success message
+      navigate('/login', { state: { registered: true, email: form.email } })
     } catch {
       setApiError('Unable to reach the server. Please try again.')
     } finally {
