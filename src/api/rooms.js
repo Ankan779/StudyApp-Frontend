@@ -1,5 +1,6 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
-const BASE = `${BASE_URL}/api/rooms`
+import { BACKEND_URL } from '../config/backend'
+
+const BASE = `${BACKEND_URL}/api/rooms`
 
 function authHeaders(token) {
   return { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }

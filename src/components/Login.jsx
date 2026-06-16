@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { BACKEND_URL } from '../config/backend'
 import Logo from './Logo'
 
-const BACKEND_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
 const API = `${BACKEND_URL}/api/auth`
 
 export default function Login() {

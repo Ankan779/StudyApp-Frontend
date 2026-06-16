@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { io } from 'socket.io-client'
 import { useAuth } from './AuthContext'
+import { BACKEND_URL } from '../config/backend'
 
-const BACKEND_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
 const SocketContext = createContext(null)
 
 export function SocketProvider({ children }) {
